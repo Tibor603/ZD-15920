@@ -1,5 +1,27 @@
 <!-- TSD-4RT | TP | 22.09.2026. -->
 <?php include "parts/zaglavlje.php";?>
+<?php
+$dan = (int) date("N");
+$sat = (int) date("G");
+
+$poruka = "";
+$klasa = "zatvoreno";
+
+if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
+    $poruka = "Otvoreno radimo do 16:00";
+    $klasa = "otvoreno";
+} elseif ($dan == 6 && $sat >= 9 && $sat < 13) {
+    $poruka = "Otvoreno radimo do 13:00";
+    $klasa = "otvoreno";
+} else {
+    $poruka = "Zatvoreno";
+    $klasa = "zatvoreno";
+}
+?>
+
+<div class="<?php echo $klasa; ?>">
+    <p><?php echo $poruka; ?></p>
+</div>
 <main>
 
     <section class="page-head">

@@ -26,6 +26,39 @@ $ukupno_pdv_ukupno_disc = array_sum(array_column($usluge, "cijena_pdv_ukupno_pop
 $naslovStranice = "Usluge — Stražar";
 $aktivnaStranica = "usluge";
 include "parts/zaglavlje.php";
+
+$cijenaPoRacunalu = 12;
+$pragPopusta = 20;
+$postotakPopusta = 0.10;
+?>
+
+<table>
+    <tr>
+        <th>Broj računala</th>
+        <th>Mjesečno</th>
+    </tr>
+    <?php
+    for ($i = 5; $i <= 50; $i += 5) {
+        $iznos = $i * $cijenaPoRacunalu;
+        
+        // Primjena popusta za 20 i više računala
+        if ($i >= $pragPopusta) {
+            $iznos = $iznos * (1 - $postotakPopusta);
+        }
+        
+        // Formatiranje u hrvatski zapis s dvije decimale i €
+        $formatiraniIznos = number_format($iznos, 2, ',', '.') . ' €';
+        
+        // CSS klasa za isticanje redova s popustom
+        $cssKlasa = ($i >= $pragPopusta) ? 'popust-red' : '';
+        
+        echo "<tr class='$cssKlasa'>";
+        echo "<td>$i</td>";
+        echo "<td>$formatiraniIznos</td>";
+        echo "</tr>";
+    }
+    ?>
+</table>
 ?>
 
 
