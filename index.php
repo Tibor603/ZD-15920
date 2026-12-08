@@ -97,6 +97,30 @@
             </div>
         </div>
     </section>
+    <?php
+$recenzije = [
+    ["ime" => "Ana Horvat", "tekst" => "Izuzetno profesionalna usluga i brza podrška.", "ocjena" => 5],
+    ["ime" => "Marko Kovač", "tekst" => "Sve preporuke, vrlo pouzdano održavanje.", "ocjena" => 4],
+    ["ime" => "Ivana Marić", "tekst" => "Jako zadovoljna cjelokupnom suradnjom.", "ocjena" => 5]
+];
 
+foreach ($recenzije as $r) {
+    echo "<div class='recenzija'>";
+    echo "<h3>" . $r['ime'] . "</h3>";
+    echo "<p>" . $r['tekst'] . "</p>";
+    echo "<p>Ocjena: ";
+    
+    // Petlja za ispis zvjezdica (1 do 5)
+    for ($j = 1; $j <= 5; $j++) {
+        if ($j <= $r['ocjena']) {
+            echo "★";
+        } else {
+            echo "☆";
+        }
+    }
+    
+    echo "</p></div>";
+}
+?>
 </main>
 <?php include "parts/podnozje.php";?>

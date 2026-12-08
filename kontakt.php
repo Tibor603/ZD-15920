@@ -89,7 +89,26 @@ if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
                         </div>
                     </div>
                 </form>
-
+<!-- Padajući izbornik za broj zaposlenika -->
+        <label for="zaposlenici">Broj zaposlenika:</label>
+        <select name="zaposlenici" id="zaposlenici">
+            <?php
+            for ($i = 10; $i <= 200; $i += 10) {
+                echo "<option value='$i'>$i</option>";
+            }
+            ?>
+        </select>
+        
+        <!-- Padajući izbornik za godinu osnutka -->
+        <label for="godina_osnutka">Godina osnutka vaše tvrtke:</label>
+        <select name="godina_osnutka" id="godina_osnutka">
+            <?php
+            $tekucaGodina = (int) date("Y");
+            for ($g = $tekucaGodina; $g >= 1990; $g--) {
+                echo "<option value='$g'>$g</option>";
+            }
+            ?>
+        </select>
                 <div class="info-block">
                     <h3>Izravan kontakt</h3>
                     <dl>

@@ -696,3 +696,16 @@ textarea { resize: vertical; min-height: 140px; }
 
   .article-row .tag { display: none; }
 }
+.otvoreno {
+  color: green;
+  font-weight: bold;
+}
+
+.zatvoreno {
+  color: gray;
+}
+
+.popust-red {
+  background-color: #f0f8ff; /* Svijetlo plava pozadina za popust */
+  font-weight: bold;
+}
