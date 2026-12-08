@@ -706,6 +706,6 @@ textarea { resize: vertical; min-height: 140px; }
 }
 
 .popust-red {
-  background-color: #f0f8ff; /* Svijetlo plava pozadina za popust */
+  background-color: #f0f8ff;
   font-weight: bold;
 }
